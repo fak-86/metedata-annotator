@@ -1,0 +1,68 @@
+{
+  "name": "volleyball-metadata-annotator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "author": "JuniorProject",
+  "description": "Standalone volleyball video annotation desktop app",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "vite build && electron-builder --win dir",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "ffmpeg-static": "latest",
+    "ffprobe-static": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "typescript": "latest",
+    "wait-on": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest"
+  },
+  "build": {
+    "appId": "local.volleyball.annotator",
+    "productName": "Volleyball Annotator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/ffmpeg-static/ffmpeg.exe",
+        "to": "bin/ffmpeg.exe"
+      },
+      {
+        "from": "node_modules/ffprobe-static/bin/win32/x64/ffprobe.exe",
+        "to": "bin/ffprobe.exe"
+      },
+      {
+        "from": "resources/court_keypoint_detection",
+        "to": "court_keypoint_detection"
+      },
+      {
+        "from": "resources/court_runtime",
+        "to": "court_runtime"
+      }
+    ],
+    "win": {
+      "target": "dir"
+    }
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true,
+    "ffmpeg-static@5.3.0": true
+  }
+}
